@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杨慧婷 - 高级活动运营</title>
+    <!-- 稳定CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E14949',
+                        secondary: '#F6B9A1',
+                        neutral: '#F8F5F2',
+                        dark: '#2A2A2A'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass {
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+            }
+            .noise {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+                background-repeat: repeat;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .scroll-smooth {
+                scroll-behavior: smooth;
+            }
+            /* 修复闪烁问题 */
+            [v-cloak] {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral text-dark noise scroll-smooth">
+    <!-- 增加 v-cloak 防止模板闪烁 -->
+    <div id="app" v-cloak class="min-h-screen">
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col justify-center px-6 md:px-20 py-20 relative">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-6">
+                    <span class="text-primary font-medium">高级活动运营专家</span>
+                </div>
+                <h1 class="text-[clamp(3rem,8vw,6rem)] font-bold leading-[1.05] mb-8">
+                    {{ profileData.name }}
+                </h1>
+                <p class="text-[clamp(1.25rem,3vw,2rem)] text-dark/80 max-w-4xl mb-12 leading-relaxed">
+                    {{ profileData.valueProposition }}
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                    <div class="glass p-6 rounded-2xl">
+                        <p class="text-3xl font-bold text-primary">{{ profileData.proofs[0].value }}</p>
+                        <p class="text-lg mt-2">{{ profileData.proofs[0].label }}</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl">
+                        <p class="text-3xl font-bold text-primary">{{ profileData.proofs[1].value }}</p>
+                        <p class="text-lg mt-2">{{ profileData.proofs[1].label }}</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl">
+                        <p class="text-3xl font-bold text-primary">{{ profileData.proofs[2].value }}</p>
+                        <p class="text-lg mt-2">{{ profileData.proofs[2].label }}</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-5">
+                    <a href="#work" class="px-10 py-4 bg-primary text-white rounded-full text-lg font-medium hover:bg-primary/90 transition-all shadow-lg">
+                        查看核心成果
+                    </a>
+                    <a href="#contact" class="px-10 py-4 glass rounded-full text-lg font-medium hover:bg-white/80 transition-all">
+                        联系我
+                    </a>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+                <i class="fa fa-angle-down text-2xl text-primary"></i>
+            </div>
+        </section>
+
+        <section class="py-10 bg-white/50">
+            <div class="max-w-6xl mx-auto px-6 md:px-20">
+                <div class="flex flex-wrap justify-between items-center text-lg font-medium">
+                    <span>{{ profileData.proofStrip[0] }}</span>
+                    <span>{{ profileData.proofStrip[1] }}</span>
+                    <span>{{ profileData.proofStrip[2] }}</span>
+                    <span>{{ profileData.proofStrip[3] }}</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="py-20 px-6 md:px-20">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-16">核心成果</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-20">
+                    <div class="md:col-span-8 glass rounded-3xl p-10">
+                        <span class="text-primary font-medium">{{ profileData.featuredResults[0].category }}</span>
+                        <h3 class="text-3xl font-bold mt-3 mb-5">{{ profileData.featuredResults[0].title }}</h3>
+                        <p class="text-lg mb-6">{{ profileData.featuredResults[0].context }}</p>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="text-4xl font-bold text-primary">{{ profileData.featuredResults[0].result }}</div>
+                            <div class="text-lg">{{ profileData.featuredResults[0].unit }}</div>
+                        </div>
+                        <p class="text-dark/70">{{ profileData.featuredResults[0].ownership }}</p>
+                    </div>
+                    
+                    <div class="md:col-span-4 glass rounded-3xl p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="text-primary font-medium">{{ profileData.featuredResults[1].category }}</span>
+                            <h3 class="text-2xl font-bold mt-3 mb-5">{{ profileData.featuredResults[1].title }}</h3>
+                            <p class="mb-6">{{ profileData.featuredResults[1].context }}</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-primary mb-2">{{ profileData.featuredResults[1].result }}</div>
+                            <p class="text-dark/70">{{ profileData.featuredResults[1].ownership }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-3xl p-10">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div>
+                            <span class="text-primary font-medium">{{ profileData.featuredResults[2].category }}</span>
+                            <h3 class="text-2xl font-bold mt-3 mb-5">{{ profileData.featuredResults[2].title }}</h3>
+                        </div>
+                        <div>
+                            <p class="mb-4">{{ profileData.featuredResults[2].context }}</p>
+                            <p class="text-dark/70">{{ profileData.featuredResults[2].ownership }}</p>
+                        </div>
+                        <div class="flex items-center justify-center md:justify-end">
+                            <div class="text-center md:text-right">
+                                <div class="text-4xl font-bold text-primary mb-2">{{ profileData.featuredResults[2].result }}</div>
+                                <div class="text-lg">{{ profileData.featuredResults[2].unit }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 md:px-20 bg-white/30">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-16">工作经历</h2>
+                
+                <div class="space-y-12">
+                    <div v-for="(exp, index) in profileData.experience" :key="index" class="glass rounded-3xl p-10">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold">{{ exp.position }}</h3>
+                                <p class="text-xl text-dark/70 mt-2">{{ exp.company }}</p>
+                            </div>
+                            <span class="text-lg text-primary font-medium mt-3 md:mt-0">{{ exp.period }}</span>
+                        </div>
+                        <ul class="space-y-4 text-lg">
+                            <li v-for="(item, idx) in exp.achievements" :key="idx" class="flex items-start">
+                                <span class="text-primary mr-3 mt-1"><i class="fa fa-circle-o"></i></span>
+                                <span>{{ item }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 md:px-20">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-16">关于我</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="glass rounded-3xl p-10">
+                        <p class="text-xl leading-relaxed mb-6">
+                            {{ profileData.about.description }}
+                        </p>
+                        <div class="mt-8">
+                            <h4 class="text-xl font-bold mb-4">核心能力</h4>
+                            <div class="flex flex-wrap gap-3">
+                                <span v-for="(skill, index) in profileData.about.skills" :key="index" class="px-4 py-2 bg-primary/10 text-primary rounded-full">
+                                    {{ skill }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass rounded-3xl p-10">
+                        <h4 class="text-xl font-bold mb-6">个人特质</h4>
+                        <div class="space-y-5">
+                            <div v-for="(trait, index) in profileData.about.traits" :key="index" class="flex items-center">
+                                <span class="text-primary text-2xl mr-4"><i class="fa fa-star"></i></span>
+                                <span class="text-lg">{{ trait }}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10">
+                            <h4 class="text-xl font-bold mb-4">教育背景</h4>
+                            <p class="text-lg">{{ profileData.about.education }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 px-6 md:px-20 bg-primary/5">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-16">联系我</h2>
+                
+                <div class="glass rounded-3xl p-10">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="text-3xl text-primary mb-4"><i class="fa fa-phone"></i></div>
+                            <p class="text-lg font-medium">电话</p>
+                            <p class="text-xl mt-2">{{ profileData.contact.phone }}</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl text-primary mb-4"><i class="fa fa-envelope"></i></div>
+                            <p class="text-lg font-medium">邮箱</p>
+                            <p class="text-xl mt-2">{{ profileData.contact.email }}</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl text-primary mb-4"><i class="fa fa-map-marker"></i></div>
+                            <p class="text-lg font-medium">所在地</p>
+                            <p class="text-xl mt-2">{{ profileData.contact.location }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-10 text-center">
+            <p class="text-dark/60">&copy; {{ new Date().getFullYear() }} {{ profileData.name }}. 保留所有权利。</p>
+        </footer>
+    </div>
+
+    <script>
+        // 所有个人数据放在最前面，确保加载顺序正确
+        const profileData = {
+            name: "杨慧婷",
+            valueProposition: "3年电商平台活动运营专家，专注品类打造与数据驱动增长，通过全链路运营策略实现销售与用户双增长",
+            proofs: [
+                { value: "3年+", label: "活动运营经验" },
+                { value: "44%", label: "全年销售同比增长" },
+                { value: "50W+", label: "单场活动销售额" }
+            ],
+            proofStrip: [
+                "唯品会高级活动运营",
+                "渠道连续两年第一",
+                "优秀个人奖获得者",
+                "44场活动成功落地"
+            ],
+            featuredResults: [
+                {
+                    category: "品类运营",
+                    title: "品牌品类日项目",
+                    context: "统筹鞋靴品类日全流程运营，从规划到复盘一站式管理",
+                    ownership: "独立负责排期规划、品类运营、商品策略及数据复盘",
+                    result: "300%",
+                    unit: "GMV环比增长"
+                },
+                {
+                    category: "活动策划",
+                    title: "晚八嗨购活动",
+                    context: "策划并执行核心营销栏目，打造平台爆款活动",
+                    ownership: "全程主导活动策划、资源协调与效果监控",
+                    result: "50W+",
+                    unit: "单场销售额"
+                },
+                {
+                    category: "商品策略",
+                    title: "滞销品盘活项目",
+                    context: "建立价格体系与畅平滞标签，优化长库龄商品运营策略",
+                    ownership: "制定商品策略与价格体系，推动库存优化",
+                    result: "6倍+",
+                    unit: "长库龄商品增长"
+                }
+            ],
+            experience: [
+                {
+                    company: "唯品会(中国)有限公司",
+                    position: "高级活动运营",
+                    period: "2022.05 - 至今",
+                    achievements: [
+                        "负责花海仓平台活动统筹&品类打造，连续两年渠道达成第一，获优秀个人奖",
+                        "大促UV同比+24%，栏目GMV提升3倍+，品类GMV平均+40%",
+                        "拆解销售/UV/转化指标，箱包618 GMV同比+300%，鞋靴转化+37%，整体GMV+33%",
+                        "落地44场活动，【晚八嗨购】单场销售50w+，KPI超额35%",
+                        "搭建销售预估模型与监控报表，下钻分类挖掘流量优化方向"
+                    ]
+                }
+            ],
+            about: {
+                description: "具备丰富的电商平台活动运营与品类打造经验，擅长数据驱动业务增长，逻辑清晰，沟通协作能力强。能够独立策划大促、品类促等王牌活动，搭建项目进度体系，高效协同各团队。专注于全链路品类规划、爆品孵化、滞销品盘活，用数据挖掘生意机会与运营方向。",
+                skills: ["活动运营", "品类运营", "数据驱动", "爆品打造", "用户运营", "活动策划", "数据分析", "团队协同"],
+                traits: ["ENFJ性格", "高效协作", "高能量选手", "沟通达人", "结果导向"],
+                education: "中山大学新华学院 - 英语专业（2022届）"
+            },
+            contact: {
+                phone: "150-1983-7797",
+                email: "1226202708@qq.com",
+                location: "中国"
+            }
+        };
+
+        // DOM加载完成后再初始化Vue
+        document.addEventListener('DOMContentLoaded', () => {
+            const { createApp } = Vue;
+
+            createApp({
+                data() {
+                    return {
+                        profileData: profileData
+                    };
+                },
+                mounted() {
+                    gsap.from('section', {
+                        opacity: 0,
+                        y: 50,
+                        duration: 1,
+                        stagger: 0.2,
+                        ease: 'power2.out'
+                    });
+                }
+            }).mount('#app');
+        });
+    </script>
+</body>
+</html>
